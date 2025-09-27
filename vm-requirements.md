@@ -23,7 +23,7 @@ Vurder å ikke kjøre root.
 - Create folder for letsencrypt:
   - `mkdir -p letsencrypt`: https://doc.traefik.io/traefik/expose/docker/#generate-certificates-with-lets-encrypt
 
-
+- Må opprette `.env` fil med passord til postgres: `DB_PASSWORD=`
 
 
 

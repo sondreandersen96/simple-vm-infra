@@ -6,7 +6,7 @@ services:
     security_opt:
       - no-new-privileges:true
     networks:
-      - proxy
+      - application
     command:
       - "--log.level=DEBUG"
       - "--api.insecure=false"
@@ -44,18 +44,36 @@ services:
     image: "traefik/whoami"
     restart: unless-stopped
     networks:
-      - proxy
+      - application
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.whoami.rule=Host(`whoami.sondreandersen.dev`)"
       - "traefik.http.routers.whoami.entrypoints=websecure"
       - "traefik.http.routers.whoami.tls.certresolver=le"
 
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: database
+    # fjernet ports: "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
 
 volumes:
   letsencrypt:
-
+  postgres_data:
+    driver: local
+    driver_opts:
+      # Dette er nøkkelen! Angi den lokale mappen du ønsker:
+      type: none
+      o: bind
+      device: /root/persistence/postgres
 
 networks:
-  proxy:
-    name: proxy
+  application:
+    name: application
+
