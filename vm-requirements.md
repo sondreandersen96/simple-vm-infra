@@ -20,7 +20,8 @@ Vurder å ikke kjøre root.
   - `sudo systemctl stop apache2` --- Stop the server
   - `sudo apt-get purge -y apache2*` --- Uninstall the Apache2 server
 
-
+- Create folder for letsencrypt:
+  - `mkdir -p letsencrypt`: https://doc.traefik.io/traefik/expose/docker/#generate-certificates-with-lets-encrypt
 
 
 
