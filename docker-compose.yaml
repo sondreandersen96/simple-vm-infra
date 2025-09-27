@@ -8,6 +8,7 @@ services:
     networks:
       - proxy
     command:
+      - "--log.level=DEBUG"
       - "--api.insecure=false"
       - "--api.dashboard=true"
       - "--providers.docker=true"
