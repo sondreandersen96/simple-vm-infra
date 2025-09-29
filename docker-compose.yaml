@@ -73,6 +73,8 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: sondreAdmin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_PASSWORD}
       KC_HTTP_PORT: 8080
+    command:
+      - "start"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.keycloak.rule=Host(`keycloak.sondreandersen.dev`)"
