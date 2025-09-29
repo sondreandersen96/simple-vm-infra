@@ -54,6 +54,8 @@ services:
   postgres:
     image: postgres:18
     restart: unless-stopped
+    networks:
+      - application
     environment:
       POSTGRES_USER: admin_user
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -63,16 +65,18 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   # TODO: Legge til peker til postgres for persistence
-  my-keycloak:
+  keycloak:
     image: quay.io/keycloak/keycloak:26.3.5
+    networks:
+      - application
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: sondreAdmin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_PASSWORD}
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.whoami.rule=Host(`keycloak.sondreandersen.dev`)"
-      - "traefik.http.routers.whoami.entrypoints=websecure"
-      - "traefik.http.routers.whoami.tls.certresolver=le"
+      - "traefik.http.routers.keycloak.rule=Host(`keycloak.sondreandersen.dev`)"
+      - "traefik.http.routers.keycloak.entrypoints=websecure"
+      - "traefik.http.routers.keycloak.tls.certresolver=le"
 
 volumes:
   letsencrypt:
