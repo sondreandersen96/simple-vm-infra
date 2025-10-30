@@ -39,6 +39,9 @@ services:
       - "traefik.http.middlewares.secure-headers.headers.stsIncludeSubdomains=true"
       - "traefik.http.middlewares.secure-headers.headers.stsPreload=true"
       - "traefik.http.middlewares.secure-headers.headers.stsSeconds=31536000"
+      #- "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Origin=http://your-frontend-host"
+      - "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Methods=GET,POST,OPTIONS,PUT,PATCH"
+      - "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Headers=Authorization,Content-Type"
 
   whoami:
     image: "traefik/whoami"

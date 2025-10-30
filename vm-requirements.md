@@ -25,7 +25,8 @@ Vurder å ikke kjøre root.
 
 - Må opprette `.env` fil med passord til postgres: `DB_PASSWORD=`
 
-
+- Java JDK
+  - `sudo apt install openjdk-21-jdk`
 
 
 
