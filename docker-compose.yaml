@@ -78,7 +78,7 @@ services:
       KC_HTTP_PORT: 8080
       KC_PROXY_HEADERS: xforwarded
       KC_DB_USERNAME: admin_user # Keycloak is needing so many permissions that it seems like we can just give admin rights (not something you should do in real production env)
-      KC_DB_PASSWORD: ${KC_PASSWORD}
+      KC_DB_PASSWORD: ${DB_PASSWORD}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://postgres/keycloak
       KC_HOSTNAME: keycloak.sondreandersen.dev
