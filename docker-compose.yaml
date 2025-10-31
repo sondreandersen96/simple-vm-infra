@@ -30,7 +30,6 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
       - "letsencrypt:/letsencrypt"
-
     labels:
       - "traefik.http.middlewares.secure-headers.headers.frameDeny=true"
       - "traefik.http.middlewares.secure-headers.headers.sslRedirect=true"
@@ -40,7 +39,7 @@ services:
       - "traefik.http.middlewares.secure-headers.headers.stsPreload=true"
       - "traefik.http.middlewares.secure-headers.headers.stsSeconds=31536000"
       #- "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Origin=http://your-frontend-host"
-      - "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Methods=GET,POST,OPTIONS,PUT,PATCH"
+      - "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Methods=GET,POST,OPTIONS,PUT,PATCH,DELETE"
       - "traefik.http.middlewares.cors-header.headers.customresponseheaders.Access-Control-Allow-Headers=Authorization,Content-Type"
 
   whoami:
