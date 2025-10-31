@@ -62,7 +62,7 @@ services:
       POSTGRES_USER: admin_user
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: database
-    # fjernet ports: "5432:5432"
+    ports: "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
@@ -76,8 +76,8 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_PASSWORD}
       KC_HTTP_PORT: 8080
       KC_PROXY_HEADERS: xforwarded
-    command:
-      - "start-dev" # TODO: run production mode once we figure things out
+      #command:
+      #      - "start-dev" # TODO: run production mode once we figure things out
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.keycloak.rule=Host(`keycloak.sondreandersen.dev`)"
