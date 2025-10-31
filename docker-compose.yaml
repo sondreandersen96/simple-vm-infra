@@ -79,6 +79,8 @@ services:
       KC_PROXY_HEADERS: xforwarded
       KC_DB_USERNAME: keycloak_user
       KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+      KC_DB: keycloak
+      KC_DB_URL: jdbc:postgresql://postgres/keycloak
     command:
       - "start"
       #command:
