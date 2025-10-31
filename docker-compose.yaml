@@ -81,7 +81,6 @@ services:
       KC_DB_PASSWORD: ${KC_DB_PASSWORD}
     command:
       - "start"
-      - "--optimized"
       #command:
       #      - "start-dev" # TODO: run production mode once we figure things out
     labels:
