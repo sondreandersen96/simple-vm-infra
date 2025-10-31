@@ -77,6 +77,11 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_PASSWORD}
       KC_HTTP_PORT: 8080
       KC_PROXY_HEADERS: xforwarded
+      KC_DB_USERNAME: keycloak_user
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD}
+    command:
+      - "start"
+      - "--optimized"
       #command:
       #      - "start-dev" # TODO: run production mode once we figure things out
     labels:
