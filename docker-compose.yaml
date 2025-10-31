@@ -86,6 +86,7 @@ services:
     command:
       - "start"
       - "--http-enabled=true"
+
       #command:
       #      - "start-dev" # TODO: run production mode once we figure things out
     labels:
