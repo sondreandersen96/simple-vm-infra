@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on Monday"],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "groupName": "container image updates",
+      "pinDigests": true
+    }
+  ]
+}

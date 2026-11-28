@@ -14,7 +14,7 @@ Vurder å ikke kjøre root.
 
 - Docker:
   - Install docker engine: https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository
-  - Install docker-compose: `sudo apt install docker-compose`
+  - Install the Docker Compose plugin: https://docs.docker.com/compose/install/linux/
 
 - Stop Apache webserver (if ubuntu system)
   - `sudo systemctl stop apache2` --- Stop the server
@@ -27,7 +27,6 @@ Vurder å ikke kjøre root.
 
 - Java JDK
   - `sudo apt install openjdk-21-jdk`
-
 
 
 
